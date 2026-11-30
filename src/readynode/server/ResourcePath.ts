@@ -66,6 +66,11 @@ export default class ResourcePath {
         return this.m_url.startsWith('/') ? this.m_url : `/${this.m_url}`;
     }
 
+    public getPathNormalize() {
+        if (this.m_path === '') return '';
+        return this.m_path.startsWith('/') ? this.m_path : `/${this.m_path}`;
+    }
+
     public getUrlPath() {
         return [this.m_code, this.m_path].join('/');
     }

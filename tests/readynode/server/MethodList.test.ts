@@ -10,11 +10,7 @@ describe('TestServerMethodList', () => {
     it('Test_Method_Non_Trouve', () => {
         const method_list = new MethodList();
 
-        const onAddMethod = (
-            p_type: METHOD_TYPE,
-            p_name: string,
-            p_on_callback: MethodOnCallback
-        ) => {
+        const onAddMethod = (p_type: METHOD_TYPE, p_name: string, p_on_callback: MethodOnCallback) => {
             const method = new Method(p_type, p_name, p_on_callback);
             method_list.push(method);
         };
@@ -35,11 +31,7 @@ describe('TestServerMethodList', () => {
     it('Test_Method_Trouve', () => {
         const method_list = new MethodList();
 
-        const onAddMethod = (
-            p_type: METHOD_TYPE,
-            p_name: string,
-            p_on_callback: MethodOnCallback
-        ) => {
+        const onAddMethod = (p_type: METHOD_TYPE, p_name: string, p_on_callback: MethodOnCallback) => {
             const method = new Method(p_type, p_name, p_on_callback);
             method_list.push(method);
         };

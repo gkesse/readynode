@@ -47,9 +47,7 @@ describe('TestTools', () => {
         expect(Tools.joinPath('', 'PATH_1', 'PATH_2')).toBe(`PATH_1${sep}PATH_2`);
         expect(Tools.joinPath('PATH_1', 'PATH_2', 'PATH_3')).toBe(`PATH_1${sep}PATH_2${sep}PATH_3`);
         expect(Tools.joinPath(__dirname, 'PATH_1')).toBe(`${__dirname}${sep}PATH_1`);
-        expect(Tools.joinPath(__dirname, 'PATH_1', 'PATH_2')).toBe(
-            `${__dirname}${sep}PATH_1${sep}PATH_2`
-        );
+        expect(Tools.joinPath(__dirname, 'PATH_1', 'PATH_2')).toBe(`${__dirname}${sep}PATH_1${sep}PATH_2`);
     });
 
     // [repertoire]

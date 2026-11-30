@@ -1,0 +1,52 @@
+<% const menu_i_list = home.getMenuList().getChildren(parent) %>
+<% for (const menu_i of menu_i_list) { %>
+<% if (menu_i.isActive()) { %>
+<% const menu_j_list = home.getMenuList().getChildren(menu_i.getIndex()) %>
+<% let active_class = '' %>
+<% let is_active = false %>
+<% is_active = (is_active || menu_i.isEqual(home.getMenu())) %>
+<% is_active = (is_active || ((menu_i.getName() === home.getMenu().getName()) && (menu_i.getParent() ==0))) %>
+<% if (is_active) { %>
+<% active_class = ' Active' %>
+<% } %>
+<% if (menu_j_list.isEmpty()) { %>
+<% if (menu_i.getParent() === 0) { %>
+<a class='Menu2<%= active_class %>' href='<%= menu_i.getLinkCode() %>'>
+    <div class="Menu14"><%= menu_i.getLabel() %></div>
+</a>
+<% } else { %>
+<a class="Menu10" href='<%= menu_i.getLinkCode() %>'>
+    <div class='Menu8<%= active_class %>'><%= menu_i.getLabel() %></div>
+</a>
+<% } %>
+<% } else { %>
+<% if (menu_i.getParent() === 0) { %>
+<div class="Menu6">
+    <a class='Menu2<%= active_class %>' href='<%= menu_i.getLinkCode() %>' onclick="return callBackend('app', 'open_menu_group', this);">
+        <div class="Menu14"><%= menu_i.getLabel() %></div>
+        <i class="Menu13 fa fa-caret-down"></i>
+    </a>
+    <% } else { %>
+    <div class="Menu9">
+        <div class="Menu12">
+            <div class="Menu8">
+                <%= menu_i.getLabel() %>
+                <i class="Menu15 fa fa-caret-down"></i>
+            </div>
+        </div>
+        <% } %>
+
+        <% if (menu_i.getParent() === 0) { %>
+        <div class="Menu7">
+            <a class="Menu16" href='<%= menu_i.getLinkCode() %>'>
+                <div class="Menu8"><%= menu_i.getLabel() %></div>
+            </a>
+            <% } else { %>
+            <div class="Menu11">
+                <% } %>
+                <%- include('body-header-menu-sub.ejs.html', {home: home, parent: 0}) %>
+            </div>
+        </div>
+        <% } %>
+    <% } %>
+<% } %>

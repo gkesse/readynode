@@ -200,7 +200,7 @@ thead tr:first-child {
     min-height: 300px;
     z-index: -1;
 
-    background-image: url('/public/data/img/top-paris-2024.gif'), url('/public/data/img/fond.jpg');
+    background-image: url('/public/readydev/data/img/top-paris-2024.gif'), url('/public/readydev/data/img/fond.jpg');
     background-position:
         center top,
         left top;
@@ -210,10 +210,10 @@ thead tr:first-child {
         100% 100%;
 
     border: 10px solid transparent;
-    border-image: url('/public/data/img/border.png') 30 round;
-    -webkit-border-image: url('/public/data/img/border.png') 30 round;
-    -moz-border-image: url('/public/data/img/border.png') 30 round;
-    -o-border-image: url('/public/data/img/border.png') 30 round;
+    border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -webkit-border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -moz-border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -o-border-image: url('/public/readydev/data/img/border.png') 30 round;
 }
 
 .Background2 {
@@ -224,7 +224,7 @@ thead tr:first-child {
     right: 0px;
     z-index: -1;
 
-    background-image: url('/public/data/img/middle.gif');
+    background-image: url('/public/readydev/data/img/middle.gif');
     background-position: center center;
     background-repeat: repeat;
     background-size: auto;
@@ -238,16 +238,16 @@ thead tr:first-child {
     min-height: 300px;
     z-index: -1;
 
-    background-image: url('/public/data/img/footer.jpg');
+    background-image: url('/public/readydev/data/img/footer.jpg');
     background-position: left top;
     background-repeat: no-repeat;
     background-size: 100% 100%;
 
     border: 10px solid transparent;
-    border-image: url('/public/data/img/border.png') 30 round;
-    -webkit-border-image: url('/public/data/img/border.png') 30 round;
-    -moz-border-image: url('/public/data/img/border.png') 30 round;
-    -o-border-image: url('/public/data/img/border.png') 30 round;
+    border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -webkit-border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -moz-border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -o-border-image: url('/public/readydev/data/img/border.png') 30 round;
 }
 
 /* Block */
@@ -536,10 +536,10 @@ thead tr:first-child {
     min-height: 150px;
 
     border: 10px solid transparent;
-    border-image: url('/public/data/img/border.png') 30 round;
-    -webkit-border-image: url('/public/data/img/border.png') 30 round;
-    -moz-border-image: url('/public/data/img/border.png') 30 round;
-    -o-border-image: url('/public/data/img/border.png') 30 round;
+    border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -webkit-border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -moz-border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -o-border-image: url('/public/readydev/data/img/border.png') 30 round;
 }
 
 /* Menu */

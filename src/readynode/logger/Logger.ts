@@ -23,9 +23,7 @@ export default class Logger {
         const file = match?.[1]?.split(/[\\/]/).pop() ?? 'unknown';
         const line = match?.[2] ?? '0';
 
-        console.log(
-            `[${new Date().toISOString()}] [${LOG_LEVEL[p_level]}] [${file}:${line}] ${p_message}`
-        );
+        console.log(`[${new Date().toISOString()}] [${LOG_LEVEL[p_level]}] [${file}:${line}] ${p_message}`);
     }
 
     public static logTrace(p_message: string, p_depth: number = 3) {

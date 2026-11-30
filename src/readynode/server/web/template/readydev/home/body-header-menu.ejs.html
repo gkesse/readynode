@@ -1,0 +1,10 @@
+<header class="Menu1" id="HeaderMenu">
+    <a class="Menu3" href="<%= home.getHomePage() %>">
+        <img class="Menu4" src="<%= home.getPageLogo() %>" alt="logo.png" />
+        <span class="Menu5"><%= home.getSiteName() %></span>
+    </a>
+    <%- include('body-header-menu-list.ejs.html', {home: home, parent: 0}) %>
+    <div class="Bars1" onclick="callBackend('app', 'open_menu_bars', this)" data-is-opened="false">
+        <i class="fa fa-bars"></i>
+    </div>
+</header>

@@ -1,11 +1,5 @@
 import { Ref } from '@readynode/common/type/common';
-import {
-    Module,
-    MODULE_TYPE,
-    ModuleInconnu,
-    ModuleList,
-    ModuleOnCreate
-} from '@readynode/module/ModuleFactory';
+import { Module, MODULE_TYPE, ModuleInconnu, ModuleList, ModuleOnCreate } from '@readynode/module/ModuleFactory';
 
 describe('TestModuleList', () => {
     it('Test_Module_List_Par_Defaut', () => {

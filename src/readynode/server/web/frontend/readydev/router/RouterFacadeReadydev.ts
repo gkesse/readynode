@@ -1,6 +1,6 @@
 import ServerResponseData from '@readynode/server/ServerResponseData';
 import ServerTemplateWeb from '@readynode/server/ServerTemplateWeb';
-import HomeController from '../controller/readydev/home/HomeController';
+import HomeController from '../home/HomeController';
 
 export default class RouterFacadeReadydev {
     public static async onCallback(p_res: ServerResponseData): Promise<void> {

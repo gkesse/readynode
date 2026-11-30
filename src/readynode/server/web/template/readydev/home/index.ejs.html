@@ -1,10 +1,30 @@
 <!doctype html>
 <html lang="<%= home.getPageLanguage() %>">
     <head>
-        <%- include('header-site-info.ejs.html', {home: home}) %> <%-
-        include('header-openg-graph.ejs.html', {home: home}) %> <%-
-        include('header-google-fonts.ejs.html') %> <%- include('header-font-awesome.ejs.html') %>
+        <%- include('header-site-info.ejs.html', {home: home}) %>
+        <%- include('header-openg-graph.ejs.html', {home: home}) %>
+        <%- include('header-google-fonts.ejs.html') %>
+        <%- include('header-font-awesome.ejs.html') %>
         <%- include('header-style-css.ejs.html') %>
     </head>
-    <body></body>
+
+    <body>
+        <div class="Html1">
+            <%- include('body-page-background.ejs.html') %>
+            <div class="Html2 HtmlPage">
+                <%- include('body-header-menu.ejs.html', {home: home}) %>
+                <%- include('body-header-view.ejs.html') %>
+                <%- include('body-main-page.ejs.html') %>
+            </div>
+            <footer class="Footer1">
+                <%- include('footer-page-title.ejs.html') %>
+                <div>
+                    <%- include('footer-link-linkedin.ejs.html') %>
+                    <%- include('footer-link-github.ejs.html') %>
+                </div>
+                <div><%- include('footer-page-copyright.ejs.html', {home: home}) %></div>
+            </footer>
+        </div>
+        <%- include('body-script-js.ejs.html') %>
+    </body>
 </html>
