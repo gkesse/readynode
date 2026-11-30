@@ -14,13 +14,7 @@
             "type": "node",
             "request": "launch",
             "runtimeExecutable": "npx",
-            "runtimeArgs": [
-                "jest",
-                "tests/readynode/server/ServerTemplate.test.ts",
-                "-t",
-                "Test_Server_Template_Par_Defaut",
-                "--runInBand"
-            ],
+            "runtimeArgs": ["jest", "tests/readynode/server/ServerTemplate.test.ts", "-t", "Test_Server_Template_Par_Defaut", "--runInBand"],
             "console": "integratedTerminal"
         },
         {
@@ -37,12 +31,7 @@
             "request": "launch",
             "runtimeExecutable": "npx",
             "runtimeArgs": ["tsx", "--inspect-brk"],
-            "args": [
-                "${workspaceFolder}/src/readynode/index/index.ts",
-                "server",
-                "run_server",
-                "3000"
-            ],
+            "args": ["${workspaceFolder}/src/readynode/index/index.ts", "server", "run_server", "3000"],
             "cwd": "${workspaceFolder}",
             "skipFiles": ["<node_internals>/**"],
             "console": "integratedTerminal"

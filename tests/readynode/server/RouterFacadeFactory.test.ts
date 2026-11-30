@@ -26,11 +26,7 @@ describe('TestServerRouterFacadeFactory', () => {
         const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
 
         expect(() => {
-            const resource_path = new ResourcePath(
-                'METHOD_RESOURCE',
-                'HOST_RESOURCE',
-                'URL_RESOURCE'
-            );
+            const resource_path = new ResourcePath('METHOD_RESOURCE', 'HOST_RESOURCE', 'URL_RESOURCE');
             new RouterFacadeFactory(resource_path);
         }).toThrow(DEF_MSG_EXCEPTION);
 

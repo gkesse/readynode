@@ -43,6 +43,7 @@ describe('TestServerResourcePath', () => {
             m_method_path: string;
             m_url_path: string;
             m_url_normalize: string;
+            m_path_normalize: string;
         }
 
         interface Param {
@@ -62,7 +63,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'home',
                     m_method_path: 'METHOD_RESOURCE:readydev/home',
                     m_url_path: 'readydev/home',
-                    m_url_normalize: ''
+                    m_url_normalize: '',
+                    m_path_normalize: '/home'
                 }
             },
             {
@@ -74,7 +76,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'home',
                     m_method_path: 'METHOD_RESOURCE:readydev/home',
                     m_url_path: 'readydev/home',
-                    m_url_normalize: '/'
+                    m_url_normalize: '/',
+                    m_path_normalize: '/home'
                 }
             },
             {
@@ -86,7 +89,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'home',
                     m_method_path: 'METHOD_RESOURCE:CODE_RESOURCE/home',
                     m_url_path: 'CODE_RESOURCE/home',
-                    m_url_normalize: '/CODE_RESOURCE'
+                    m_url_normalize: '/CODE_RESOURCE',
+                    m_path_normalize: '/home'
                 }
             },
             {
@@ -98,7 +102,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'home',
                     m_method_path: 'METHOD_RESOURCE:CODE_RESOURCE/home',
                     m_url_path: 'CODE_RESOURCE/home',
-                    m_url_normalize: '/CODE_RESOURCE/'
+                    m_url_normalize: '/CODE_RESOURCE/',
+                    m_path_normalize: '/home'
                 }
             },
             {
@@ -110,7 +115,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'home',
                     m_method_path: 'METHOD_RESOURCE:CODE_RESOURCE/home',
                     m_url_path: 'CODE_RESOURCE/home',
-                    m_url_normalize: '/CODE_RESOURCE'
+                    m_url_normalize: '/CODE_RESOURCE',
+                    m_path_normalize: '/home'
                 }
             },
             {
@@ -122,7 +128,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'home',
                     m_method_path: 'METHOD_RESOURCE:CODE_RESOURCE/home',
                     m_url_path: 'CODE_RESOURCE/home',
-                    m_url_normalize: '/CODE_RESOURCE/'
+                    m_url_normalize: '/CODE_RESOURCE/',
+                    m_path_normalize: '/home'
                 }
             },
             {
@@ -134,7 +141,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'PATH_RESOURCE',
                     m_method_path: 'METHOD_RESOURCE:CODE_RESOURCE/PATH_RESOURCE',
                     m_url_path: 'CODE_RESOURCE/PATH_RESOURCE',
-                    m_url_normalize: '/CODE_RESOURCE/PATH_RESOURCE'
+                    m_url_normalize: '/CODE_RESOURCE/PATH_RESOURCE',
+                    m_path_normalize: '/PATH_RESOURCE'
                 }
             },
             {
@@ -146,7 +154,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'PATH_RESOURCE',
                     m_method_path: 'METHOD_RESOURCE:CODE_RESOURCE/PATH_RESOURCE',
                     m_url_path: 'CODE_RESOURCE/PATH_RESOURCE',
-                    m_url_normalize: '/CODE_RESOURCE/PATH_RESOURCE/'
+                    m_url_normalize: '/CODE_RESOURCE/PATH_RESOURCE/',
+                    m_path_normalize: '/PATH_RESOURCE'
                 }
             },
             {
@@ -158,7 +167,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'PATH_RESOURCE',
                     m_method_path: 'METHOD_RESOURCE:CODE_RESOURCE/PATH_RESOURCE',
                     m_url_path: 'CODE_RESOURCE/PATH_RESOURCE',
-                    m_url_normalize: '/CODE_RESOURCE/PATH_RESOURCE'
+                    m_url_normalize: '/CODE_RESOURCE/PATH_RESOURCE',
+                    m_path_normalize: '/PATH_RESOURCE'
                 }
             },
             {
@@ -170,7 +180,8 @@ describe('TestServerResourcePath', () => {
                     m_path: 'PATH_RESOURCE',
                     m_method_path: 'METHOD_RESOURCE:CODE_RESOURCE/PATH_RESOURCE',
                     m_url_path: 'CODE_RESOURCE/PATH_RESOURCE',
-                    m_url_normalize: '/CODE_RESOURCE/PATH_RESOURCE/'
+                    m_url_normalize: '/CODE_RESOURCE/PATH_RESOURCE/',
+                    m_path_normalize: '/PATH_RESOURCE'
                 }
             }
         ];
@@ -184,6 +195,7 @@ describe('TestServerResourcePath', () => {
             expect(resource_path.getUrl()).toBe(param.m_url);
             expect(resource_path.getUrlPath()).toBe(param.m_result.m_url_path);
             expect(resource_path.getUrlNormalize()).toBe(param.m_result.m_url_normalize);
+            expect(resource_path.getPathNormalize()).toBe(param.m_result.m_path_normalize);
         }
     });
 });

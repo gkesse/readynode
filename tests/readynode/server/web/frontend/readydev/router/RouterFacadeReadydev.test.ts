@@ -1,6 +1,6 @@
 import ServerResponseData from '@readynode/server/ServerResponseData';
 import ServerTemplateWeb from '@readynode/server/ServerTemplateWeb';
-import RouterFacadeReadydev from '@readynode/server/web/router/RouterFacadeReadydev';
+import RouterFacadeReadydev from '@readynode/server/web/frontend/readydev/router/RouterFacadeReadydev';
 
 describe('TestServerRouterFacadeReadydev', () => {
     it('Test_Facade_On_Callback', async () => {
@@ -18,9 +18,7 @@ describe('TestServerRouterFacadeReadydev', () => {
         } as unknown as ServerResponseData;
 
         jest.spyOn(ServerTemplateWeb.prototype, 'loadHtml').mockResolvedValue();
-        jest.spyOn(ServerTemplateWeb.prototype, 'getHtml').mockReturnValue(
-            '<p>Ceci est un message de test.</p>'
-        );
+        jest.spyOn(ServerTemplateWeb.prototype, 'getHtml').mockReturnValue('<p>Ceci est un message de test.</p>');
 
         await RouterFacadeReadydev.onCallback(p_res);
 

@@ -13,9 +13,7 @@ describe('TestServerModule', () => {
             new ServerModule([]);
         }).toThrow("Le nombre d'arguments est incorrect.");
 
-        expect(logSpy).toHaveBeenCalledWith(
-            expect.stringContaining("Le nombre d'arguments est incorrect.")
-        );
+        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("Le nombre d'arguments est incorrect."));
         logSpy.mockRestore();
     });
 });

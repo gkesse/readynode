@@ -37,9 +37,7 @@ export class ServerManager {
         });
         this.m_res.end(response_data.getResponseText());
 
-        Logger.logInfo(
-            `La page a ete chargee avec succes.|code=${resource_path.getCode()}|page=${resource_path.getPath()}`
-        );
+        Logger.logInfo(`La page a ete chargee avec succes.|code=${resource_path.getCode()}|page=${resource_path.getPath()}`);
     }
 }
 
@@ -53,11 +51,9 @@ export default class ServerController {
         if (!this.loadPort(this.m_port)) {
             throw new Exception('Le numero de port est introuvable.');
         }
-        this.m_server = createServer(
-            async (p_req: IncomingMessage, p_res: ServerResponse): Promise<void> => {
-                await this.onCallback(p_req, p_res);
-            }
-        );
+        this.m_server = createServer(async (p_req: IncomingMessage, p_res: ServerResponse): Promise<void> => {
+            await this.onCallback(p_req, p_res);
+        });
     }
 
     private loadPort(p_port: Ref<number>): boolean {

@@ -52,10 +52,7 @@ export class MimeTypeFactory {
         this.m_extension = p_extension ?? '';
         this.initMimeTypeList();
         if (!this.loadMimeType(this.m_mime_type)) {
-            throw new Exception(
-                `Le type mime est introuvable.|extension=${this.m_extension}`,
-                false
-            );
+            throw new Exception(`Le type mime est introuvable.|extension=${this.m_extension}`, false);
         }
     }
 

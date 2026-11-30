@@ -2,7 +2,7 @@ import { Ref } from '@readynode/common/type/common';
 import { Exception } from '@readynode/exception/Exception';
 import ResourcePath from './ResourcePath';
 import ServerResponseData from './ServerResponseData';
-import RouterFacadeReadydev from './web/router/RouterFacadeReadydev';
+import RouterFacadeReadydev from './web/frontend/readydev/router/RouterFacadeReadydev';
 
 export enum ROUTER_FACADE_TYPE {
     INCONNU,
@@ -64,35 +64,21 @@ export class RouterFacadeFactory {
         this.m_resource_path = p_resource_path ?? new ResourcePath();
         this.initRouterFacadeList();
         if (!this.loadRouterFacade(this.m_router_facade)) {
-            throw new Exception(
-                `La facade du router est introuvable.|url=${this.m_resource_path.getUrl()}`,
-                false
-            );
+            throw new Exception(`La facade du router est introuvable.|url=${this.m_resource_path.getUrl()}`, false);
         }
     }
 
-    private addRouterFacade(
-        p_type: ROUTER_FACADE_TYPE,
-        p_site_code: string,
-        p_on_facade: RouterOnCallback
-    ): void {
+    private addRouterFacade(p_type: ROUTER_FACADE_TYPE, p_site_code: string, p_on_facade: RouterOnCallback): void {
         const router_facade = new RouterFacade(p_type, p_site_code, p_on_facade);
         this.m_router_facade_list.push(router_facade);
     }
 
     private initRouterFacadeList(): void {
-        this.addRouterFacade(
-            ROUTER_FACADE_TYPE.READYDEV,
-            'readydev',
-            RouterFacadeReadydev.onCallback
-        );
+        this.addRouterFacade(ROUTER_FACADE_TYPE.READYDEV, 'readydev', RouterFacadeReadydev.onCallback);
     }
 
     private loadRouterFacade(p_router_facade: Ref<RouterFacade>): boolean {
-        return this.m_router_facade_list.loadRouterFacade(
-            p_router_facade,
-            this.m_resource_path.getCode()
-        );
+        return this.m_router_facade_list.loadRouterFacade(p_router_facade, this.m_resource_path.getCode());
     }
 
     public getRouterFacade(): RouterFacade {
