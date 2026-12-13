@@ -10,7 +10,7 @@ export class ResponseData {
             404,
             JSON.stringify({
                 status: 'error',
-                message: 'La ressource est introuvable.'
+                message: 'La ressource est inconnue.'
             })
         );
     }

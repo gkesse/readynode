@@ -3,7 +3,7 @@ import { Exception } from '@readynode/exception/Exception';
 import Logger from '@readynode/logger/Logger';
 import { Tools } from '@readynode/tools/Tools';
 import mime from 'mime-types';
-import ServerTemplateWeb from './ServerTemplateWeb';
+import ServerTemplate from './ServerTemplate';
 
 export class MimeType {
     private readonly m_extension: string = '';
@@ -75,7 +75,7 @@ export class MimeTypeFactory {
 }
 
 export default class ResourceLoader {
-    private readonly m_dirname: string = ServerTemplateWeb.getServerRoot();
+    private readonly m_dirname: string = ServerTemplate.getServerRoot();
     private readonly m_filename: Ref<string> = { value: '' };
     private readonly m_extension: string = '';
     private readonly m_mime_type: string = '';

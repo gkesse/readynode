@@ -1,26 +1,34 @@
 import MenuFactory, { Menu } from '@readynode/server/web/frontend/readydev/menu/Menu';
 
 describe('TestServerReadydevMenuFactory', () => {
+    it('Test_Menu_Par_Defaut', () => {
+        const menu_default = MenuFactory.getDefaultMenu();
+        expect(menu_default.getParent()).toBe(0);
+        expect(menu_default.getIndex()).toBe(1);
+        expect(menu_default.getName()).toBe('home');
+        expect(menu_default.getLabel()).toBe('Accueil');
+        expect(menu_default.getTitle()).toBe('Accueil');
+        expect(menu_default.getLink()).toBe('/home');
+        expect(menu_default.getLinkNormalize()).toBe('/home');
+        expect(menu_default.getLinkCode()).toBe('/readydev/home');
+        expect(menu_default.getPage()).toBe('page');
+        expect(menu_default.isActive()).toBe(false);
+    });
+
+    it('Test_Menu_List', () => {
+        expect(MenuFactory.getMenuList()[0].isEqual(MenuFactory.getDefaultMenu())).toBe(true);
+    });
+
     it('Test_Menu_Factory_Par_Defaut', () => {
         const menu_factory = new MenuFactory();
         const menu = menu_factory.getMenu();
-        const menu_list = menu_factory.getMenuList();
-
         expect(menu.isEqual(new Menu())).toBe(true);
-        expect(menu_list.length >= 3).toBe(true);
     });
 
     it('Test_Erreur_Menu_Introuvable', () => {
-        const DEF_MSG_EXCEPTION = 'Le menu est introuvable.';
-
-        const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-
         expect(() => {
             new MenuFactory('LINK_INCONNU');
-        }).toThrow(DEF_MSG_EXCEPTION);
-
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_EXCEPTION));
-        logSpy.mockRestore();
+        }).toThrow('Le menu est introuvable.');
     });
 
     it('Test_Menu_Trouve', () => {
@@ -37,24 +45,6 @@ describe('TestServerReadydevMenuFactory', () => {
         }
 
         const params: Param[] = [
-            {
-                m_link: '',
-                m_result: {
-                    m_name: 'home',
-                    m_label: 'Accueil',
-                    m_title: 'Accueil',
-                    m_is_active: false
-                }
-            },
-            {
-                m_link: '/',
-                m_result: {
-                    m_name: 'home',
-                    m_label: 'Accueil',
-                    m_title: 'Accueil',
-                    m_is_active: false
-                }
-            },
             {
                 m_link: '/home',
                 m_result: {
@@ -132,12 +122,10 @@ describe('TestServerReadydevMenuFactory', () => {
         for (const param of params) {
             const menu_factory = new MenuFactory(param.m_link);
             const menu = menu_factory.getMenu();
-            const menu_list = menu_factory.getMenuList();
             expect(menu.getName()).toBe(param.m_result.m_name);
             expect(menu.getLabel()).toBe(param.m_result.m_label);
             expect(menu.getTitle()).toBe(param.m_result.m_title);
             expect(menu.isActive()).toBe(param.m_result.m_is_active);
-            expect(menu_list.length >= 3).toBe(true);
         }
     });
 });

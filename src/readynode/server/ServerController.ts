@@ -47,6 +47,9 @@ export default class ServerController {
     private readonly m_server: HttpServer;
 
     constructor(p_args: string[]) {
+        if (p_args.length <= 0) {
+            throw new Exception("Le nombre d'arguments est incorrect.");
+        }
         this.m_args = p_args;
         if (!this.loadPort(this.m_port)) {
             throw new Exception('Le numero de port est introuvable.');
@@ -57,10 +60,6 @@ export default class ServerController {
     }
 
     private loadPort(p_port: Ref<number>): boolean {
-        if (this.m_args.length <= 0) {
-            Logger.logError("Le nombre d'arguments est incorrect.");
-            return false;
-        }
         const port = this.m_args[0];
         if (port.length == 0) {
             Logger.logError('Le numero de port est vide.');
@@ -82,9 +81,7 @@ export default class ServerController {
         return true;
     }
 
-    private async onCallback(p_req: IncomingMessage, p_res: ServerResponse): Promise<void> {
-        let onCallback: RouterOnCallback = ServerRouterInconnu.onUnknown;
-
+    protected async onCallback(p_req: IncomingMessage, p_res: ServerResponse): Promise<void> {
         try {
             const server_manager = new ServerManager(p_req, p_res);
             await server_manager.run();
@@ -97,16 +94,15 @@ export default class ServerController {
                     'Content-Length': resource_loader.getContentLength()
                 });
                 p_res.end(resource_loader.getData());
-            } catch (p_error_resource) {
-                if (p_error_resource instanceof Exception) {
-                    onCallback = ServerRouterInconnu.onException;
-                } else if (p_error_resource instanceof Error) {
-                    onCallback = ServerRouterInconnu.onError;
-                }
-
+            } catch {
                 const server_response: ServerResponseData = new ServerResponseData();
-
-                onCallback(server_response);
+                try {
+                    const onCallback = ServerRouterInconnu.onError;
+                    await onCallback(server_response);
+                } catch {
+                    const onCallback = ServerRouterInconnu.onInconnu;
+                    await onCallback(server_response);
+                }
 
                 const response_data = server_response.getResponseData();
 

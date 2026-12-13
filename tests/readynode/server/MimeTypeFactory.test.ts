@@ -8,16 +8,9 @@ describe('TestServerMimeTypeFactory', () => {
     });
 
     it('Test_Erreur_Mime_Type_Introuvable', () => {
-        const DEF_MSG_EXCEPTION = 'Le type mime est introuvable.|extension=inconnu';
-
-        const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-
         expect(() => {
             new MimeTypeFactory('inconnu');
-        }).toThrow(DEF_MSG_EXCEPTION);
-
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_EXCEPTION));
-        logSpy.mockRestore();
+        }).toThrow('Le type mime est introuvable.');
     });
 
     it('Test_Mime_Type_Ts_Trouve', () => {

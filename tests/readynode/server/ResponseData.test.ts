@@ -8,7 +8,7 @@ describe('TestServerResponseDataObj', () => {
         expect(response_data.getResponseText()).toBe(
             JSON.stringify({
                 status: 'error',
-                message: 'La ressource est introuvable.'
+                message: 'La ressource est inconnue.'
             })
         );
     });

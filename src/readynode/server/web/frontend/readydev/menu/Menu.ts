@@ -8,13 +8,14 @@ export class Menu {
     private readonly m_label: string = '';
     private readonly m_title: string = '';
     private readonly m_link: string = '';
+    private readonly m_page: string = '';
     private readonly m_is_active: boolean = false;
     private readonly m_code: string = 'readydev';
 
     constructor();
-    constructor(p_parent: number, p_index: number, p_name: string, p_label: string, p_title: string, p_link: string, p_is_active: boolean);
+    constructor(p_parent: number, p_index: number, p_name: string, p_label: string, p_title: string, p_link: string, p_page: string, p_is_active: boolean);
 
-    constructor(p_parent?: number, p_index?: number, p_name?: string, p_label?: string, p_title?: string, p_link?: string, p_is_active?: boolean) {
+    constructor(p_parent?: number, p_index?: number, p_name?: string, p_label?: string, p_title?: string, p_link?: string, p_page?: string, p_is_active?: boolean) {
         if (p_parent === undefined) {
             return;
         }
@@ -25,6 +26,7 @@ export class Menu {
         this.m_label = p_label ?? '';
         this.m_title = p_title ?? '';
         this.m_link = p_link ?? '';
+        this.m_page = p_page ?? '';
         this.m_is_active = p_is_active ?? false;
     }
 
@@ -52,6 +54,10 @@ export class Menu {
         return this.m_link;
     }
 
+    public getPage(): string {
+        return this.m_page;
+    }
+
     public getLinkNormalize() {
         if (this.getLink() === '') return '';
         return this.getLink().startsWith('/') ? this.getLink() : `/${this.getLink()}`;
@@ -73,6 +79,7 @@ export class Menu {
         is_equal = is_equal && this.m_label === p_menu.m_label;
         is_equal = is_equal && this.m_title === p_menu.m_title;
         is_equal = is_equal && this.m_link === p_menu.m_link;
+        is_equal = is_equal && this.m_page === p_menu.m_page;
         is_equal = is_equal && this.m_is_active === p_menu.m_is_active;
         return is_equal;
     }
@@ -83,6 +90,7 @@ export class Menu {
         is_equal = is_equal && this.m_label === p_menu.m_label;
         is_equal = is_equal && this.m_title === p_menu.m_title;
         is_equal = is_equal && this.m_link === p_menu.m_link;
+        is_equal = is_equal && this.m_page === p_menu.m_page;
         is_equal = is_equal && this.m_is_active === p_menu.m_is_active;
         return is_equal;
     }
@@ -93,18 +101,18 @@ export class MenuList extends Array<Menu> {
         return this.length === 0;
     }
 
-    private addMenuByParams(p_parent: number, p_name: string, p_label: string, p_title: string, p_link: string, p_is_active: boolean): Menu {
-        const menu = new Menu(p_parent, this.length + 1, p_name, p_label, p_title, p_link, p_is_active);
+    private addMenuByParams(p_parent: number, p_name: string, p_label: string, p_title: string, p_link: string, p_page: string, p_is_active: boolean): Menu {
+        const menu = new Menu(p_parent, this.length + 1, p_name, p_label, p_title, p_link, p_page, p_is_active);
         this.push(menu);
         return menu;
     }
 
-    public addMenuByRoot(p_name: string, p_label: string, p_title: string, p_link: string, p_is_active: boolean): Menu {
-        return this.addMenuByParams(0, p_name, p_label, p_title, p_link, p_is_active);
+    public addMenuByRoot(p_name: string, p_label: string, p_title: string, p_link: string, p_page: string, p_is_active: boolean): Menu {
+        return this.addMenuByParams(0, p_name, p_label, p_title, p_link, p_page, p_is_active);
     }
 
-    public addMenuByParent(p_parent: Menu, p_name: string, p_label: string, p_title: string, p_link: string, p_is_active: boolean): Menu {
-        return this.addMenuByParams(p_parent.getIndex(), p_name, p_label, p_title, p_link, p_is_active);
+    public addMenuByParent(p_parent: Menu, p_name: string, p_label: string, p_title: string, p_link: string, p_page: string, p_is_active: boolean): Menu {
+        return this.addMenuByParams(p_parent.getIndex(), p_name, p_label, p_title, p_link, p_page, p_is_active);
     }
 
     public getChildren(p_parent: number): MenuList {
@@ -150,14 +158,13 @@ export class MenuList extends Array<Menu> {
 }
 
 export default class MenuFactory {
-    private readonly m_menu_list: MenuList = new MenuList();
     private readonly m_menu: Ref<Menu> = { value: new Menu() };
+    private static readonly m_menu_list: MenuList = MenuFactory.createMenuListRef();
 
     constructor();
     constructor(p_link: string);
 
     constructor(p_link?: string) {
-        this.initMenuList();
         if (p_link === undefined) {
             return;
         }
@@ -166,39 +173,53 @@ export default class MenuFactory {
         }
     }
 
-    private initMenuList() {
+    private static createMenuListRef(): MenuList {
+        const menu_list = new MenuList();
+
+        const onAddMenuByRoot = (p_name: string, p_label: string, p_title: string, p_link: string, p_page: string, p_is_active: boolean): Menu => {
+            return menu_list.addMenuByRoot(p_name, p_label, p_title, p_link, p_page, p_is_active);
+        };
+
+        const onAddMenuByParent = (p_parent: Menu, p_name: string, p_label: string, p_title: string, p_link: string, p_page: string, p_is_active: boolean): Menu => {
+            return menu_list.addMenuByParent(p_parent, p_name, p_label, p_title, p_link, p_page, p_is_active);
+        };
+
         // [home]
-        this.m_menu_list.addMenuByRoot('home', 'Accueil', 'Accueil', '', false);
-        this.m_menu_list.addMenuByRoot('home', 'Accueil', 'Accueil', '/', false);
-        this.m_menu_list.addMenuByRoot('home', 'Accueil', 'Accueil', '/home', false);
+        onAddMenuByRoot('home', 'Accueil', 'Accueil', '/home', 'page', false);
 
         // [cv]
-        const cv = this.m_menu_list.addMenuByRoot('cv', 'CV', 'CV', '/home/cv', true);
-        this.m_menu_list.addMenuByParent(cv, 'cv', 'Curriculum vitae', 'Curriculum vitae', '/home/cv/curriculum-viate', true);
-        this.m_menu_list.addMenuByParent(cv, 'cv', 'Dossier Compétences', 'Dossier Compétences', '/home/cv/dossier-competences', true);
+        const cv = onAddMenuByRoot('cv', 'CV', 'CV', '/home/cv', '', true);
+        onAddMenuByParent(cv, 'cv', 'Curriculum vitae', 'Curriculum vitae', '/home/cv/curriculum-viate', '', true);
+        onAddMenuByParent(cv, 'cv', 'Dossier Compétences', 'Dossier Compétences', '/home/cv/dossier-competences', '', true);
 
         // [presentation]
-        this.m_menu_list.addMenuByRoot('presentation', 'Présentation', 'Présentation', '/home/presentation', true);
+        onAddMenuByRoot('presentation', 'Présentation', 'Présentation', '/home/presentation', '', true);
 
         // [tutoriels]
-        this.m_menu_list.addMenuByRoot('tutoriels', 'Tutoriels', 'Tutoriels', '/home/tutoriels', true);
+        onAddMenuByRoot('tutoriels', 'Tutoriels', 'Tutoriels', '/home/tutoriels', '', true);
 
         // [admin]
-        this.m_menu_list.addMenuByRoot('admin', 'Admin', 'Admin', '/home/admin', true);
+        onAddMenuByRoot('admin', 'Admin', 'Admin', '/home/admin', '', true);
 
         // [connexion]
-        this.m_menu_list.addMenuByRoot('connexion', 'Connexion', 'Connexion', '/home/connexion', true);
+        onAddMenuByRoot('connexion', 'Connexion', 'Connexion', '/home/connexion', '', true);
+
+        return menu_list;
     }
 
     private loadMenu(p_menu: Ref<Menu>, p_link: string): boolean {
-        return this.m_menu_list.loadMenuByLink(p_menu, p_link);
+        return MenuFactory.m_menu_list.loadMenuByLink(p_menu, p_link);
     }
 
     public getMenu(): Menu {
         return this.m_menu.value;
     }
 
-    public getMenuList(): MenuList {
+    public static getMenuList(): MenuList {
         return this.m_menu_list;
+    }
+
+    public static getDefaultMenu(): Menu {
+        return MenuFactory.m_menu_list[0];
     }
 }
