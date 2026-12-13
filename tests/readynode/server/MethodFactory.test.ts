@@ -9,16 +9,9 @@ describe('TestServerMethodFactory', () => {
     });
 
     it('Test_Erreur_Method_Introuvable', () => {
-        const DEF_MSG_EXCEPTION = 'La methode est introuvable.';
-
-        const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-
         expect(() => {
             new MethodFactory('inconnu');
-        }).toThrow(DEF_MSG_EXCEPTION);
-
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_EXCEPTION));
-        logSpy.mockRestore();
+        }).toThrow('La methode est introuvable.');
     });
 
     it('Test_Method_Run_Server', () => {

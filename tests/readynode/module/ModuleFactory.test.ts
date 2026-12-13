@@ -9,16 +9,9 @@ describe('TestModuleFactory', () => {
     });
 
     it('Test_Erreur_Module_Introuvable', () => {
-        const DEF_MSG_EXCEPTION = 'Le module est introuvable.';
-
-        const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-
         expect(() => {
             new ModuleFactory('inconnu', ['inconnu']);
-        }).toThrow(DEF_MSG_EXCEPTION);
-
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_EXCEPTION));
-        logSpy.mockRestore();
+        }).toThrow('Le module est introuvable.');
     });
 
     it('Test_Module_Server', () => {

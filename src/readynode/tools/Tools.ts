@@ -7,14 +7,23 @@ import { basename, dirname, extname } from 'path';
 export class Tools {
     // [texte]
     public static isNumber(p_string: string): boolean {
+        if (p_string === '') {
+            throw new Exception('La chaine de caracteres est vide.');
+        }
         return /^-?\d+$/.test(p_string);
     }
 
     public static removeSpace(p_text: string): string {
+        if (p_text === '') {
+            throw new Exception('Le texte est vide.');
+        }
         return p_text.trim().replace(/^[ \t]+/gm, '');
     }
 
     public static toBuffer(p_text: string): Buffer {
+        if (p_text === '') {
+            throw new Exception('Le texte est vide.');
+        }
         return Buffer.from(p_text, 'utf8');
     }
 
@@ -25,21 +34,30 @@ export class Tools {
 
     // [repertoire]
     public static existsDir(p_dir: string): boolean {
+        if (p_dir === '') {
+            throw new Exception('Le chemin du repertoire est vide.');
+        }
         if (!fs.existsSync(p_dir)) return false;
         const stats = fs.statSync(p_dir);
         return stats.isDirectory();
     }
 
     public static createDir(p_dir: string): void {
+        if (p_dir === '') {
+            throw new Exception('Le chemin du repertoire est vide.');
+        }
         if (this.existsDir(p_dir)) {
-            throw new Exception('Le repertoire existe deja sur le disque.');
+            return;
         }
         fs.mkdirSync(p_dir, { recursive: true });
     }
 
     public static removeDir(p_dir: string): void {
+        if (p_dir === '') {
+            throw new Exception('Le chemin du repertoire est vide.');
+        }
         if (!this.existsDir(p_dir)) {
-            throw new Exception("Le repertoire n'existe pas sur le disque.");
+            return;
         }
         fs.rmSync(p_dir, { recursive: true, force: true });
     }
@@ -50,41 +68,58 @@ export class Tools {
 
     // [fichier]
     public static getDirname(p_file: string): string {
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
+        }
         return dirname(p_file);
     }
 
     public static getFilename(p_file: string): string {
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
+        }
         return basename(p_file);
     }
 
     public static getExtension(p_file: string): string {
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
+        }
         return extname(p_file);
     }
 
     public static existsFile(p_file: string): boolean {
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
+        }
         if (!fs.existsSync(p_file)) return false;
         const stats = fs.statSync(p_file);
         return stats.isFile();
     }
 
     public static createFile(p_file: string): void {
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
+        }
         if (this.existsFile(p_file)) {
-            throw new Exception('Le fichier existe deja sur le disque.');
+            return;
         }
-        if (!this.existsDir(this.getDirname(p_file))) {
-            this.createDir(this.getDirname(p_file));
-        }
+        this.createDir(this.getDirname(p_file));
         fs.writeFileSync(p_file, '');
     }
 
     public static writeFile(p_file: string, p_text: string): void {
-        if (!this.existsFile(p_file)) {
-            throw new Exception("Le fichier n'existe pas sur le disque.");
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
         }
+        this.createFile(p_file);
         fs.writeFileSync(p_file, p_text, 'utf8');
     }
 
     public static readFile(p_file: string): string {
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
+        }
         if (!this.existsFile(p_file)) {
             throw new Exception("Le fichier n'existe pas sur le disque.");
         }
@@ -92,28 +127,36 @@ export class Tools {
     }
 
     public static addFile(p_file: string, p_text: string): void {
-        if (!this.existsFile(p_file)) {
-            throw new Exception("Le fichier n'existe pas sur le disque.");
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
         }
+        this.createFile(p_file);
         fs.appendFileSync(p_file, p_text, 'utf8');
     }
 
     public static removeFile(p_file: string): void {
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
+        }
         if (!this.existsFile(p_file)) {
-            throw new Exception("Le fichier n'existe pas sur le disque.");
+            return;
         }
         fs.unlinkSync(p_file);
     }
 
     // [binaire]
     public static writeBinary(p_file: string, p_buffer: Buffer): void {
-        if (!this.existsFile(p_file)) {
-            throw new Exception("Le fichier n'existe pas sur le disque.");
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
         }
+        this.createFile(p_file);
         fs.writeFileSync(p_file, p_buffer);
     }
 
     public static readBinary(p_file: string): Buffer {
+        if (p_file === '') {
+            throw new Exception('Le chemin du fichier est vide.');
+        }
         if (!this.existsFile(p_file)) {
             throw new Exception("Le fichier n'existe pas sur le disque.");
         }

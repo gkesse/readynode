@@ -1,10 +1,10 @@
 import ServerResponseData from '@readynode/server/ServerResponseData';
-import ServerTemplateWeb from '@readynode/server/ServerTemplateWeb';
+import ServerTemplate from '@readynode/server/ServerTemplate';
 import HomeController from '../home/HomeController';
 
 export default class RouterFacadeReadydev {
     public static async onCallback(p_res: ServerResponseData): Promise<void> {
-        const template = new ServerTemplateWeb(p_res.getResourcePath().getUrlHome(), {
+        const template = new ServerTemplate(p_res.getResourcePath().getTemplateDir(), p_res.getResourcePath().getUrlHome(), {
             home: new HomeController(p_res)
         });
         await template.loadHtml();

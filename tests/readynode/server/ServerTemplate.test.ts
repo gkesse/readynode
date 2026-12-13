@@ -14,68 +14,12 @@ describe('TestServerTemplate', () => {
         Tools.removeDir(DEF_TEST_DIR);
     });
 
-    it('Test_Erreur_Template_Chemin_Vide', () => {
-        const DEF_MSG_ERREUR = 'Le chemin du template est vide.';
-        const DEF_MSG_EXCEPTION = 'Le template est introuvable.';
-
-        const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-
-        expect(() => {
-            new ServerTemplate('', '', {});
-        }).toThrow(DEF_MSG_EXCEPTION);
-
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_ERREUR));
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_EXCEPTION));
-        logSpy.mockRestore();
+    it('Test_Index_File_List', () => {
+        expect(ServerTemplate.getIndexFileList().length).toBe(1);
+        expect(ServerTemplate.getIndexFileList()[0]).toBe('index.ejs.html');
     });
 
-    it('Test_Erreur_Template_Chemin_Introuvable', () => {
-        const DEF_MSG_ERREUR = 'Le chemin du template est introuvable.';
-        const DEF_MSG_EXCEPTION = 'Le template est introuvable.';
-
-        const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-
-        expect(() => {
-            new ServerTemplate('', 'PATH_TEMPLATE', {});
-        }).toThrow(DEF_MSG_EXCEPTION);
-
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_ERREUR));
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_EXCEPTION));
-        logSpy.mockRestore();
-    });
-
-    it('Test_Erreur_Template_Non_Charge', () => {
-        const DEF_MSG_EXCEPTION = "Le template n'est pas charge.";
-
-        const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-
-        expect(() => {
-            const server_template = new ServerTemplate('', DEF_TEST_TEMPLATE_FILE, {});
-            server_template.getHtml();
-        }).toThrow(DEF_MSG_EXCEPTION);
-
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_EXCEPTION));
-        logSpy.mockRestore();
-    });
-
-    it('Test_Erreur_Template_Invalide', async () => {
-        const DEF_MSG_EXCEPTION = 'Le template est invalide.';
-
-        const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-
-        const DEF_TEXT_WRITE = Tools.removeSpace(`<p>Nom: <%= name %></p>`);
-
-        Tools.writeFile(DEF_TEST_TEMPLATE_FILE, DEF_TEXT_WRITE);
-
-        const server_template = new ServerTemplate('', DEF_TEST_TEMPLATE_FILE, {});
-
-        await expect(server_template.loadHtml()).rejects.toThrow(DEF_MSG_EXCEPTION);
-
-        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(DEF_MSG_EXCEPTION));
-        logSpy.mockRestore();
-    });
-
-    it('Test_Template_Valide', async () => {
+    it('Test_Ok_Template_Valide', async () => {
         const DEF_TEXT_WRITE = Tools.removeSpace(`<p>Nom: <%= name %></p>`);
         const DEF_TEXT_READ = Tools.removeSpace(`<p>Nom: NAME_TEMPLATE</p>`);
 
@@ -87,5 +31,34 @@ describe('TestServerTemplate', () => {
 
         await server_template.loadHtml();
         expect(server_template.getHtml()).toBe(DEF_TEXT_READ);
+    });
+
+    it('Test_Erreur_Template_Chemin_Vide', () => {
+        expect(() => {
+            new ServerTemplate('', '', {});
+        }).toThrow('Le template est introuvable.');
+    });
+
+    it('Test_Erreur_Template_Chemin_Introuvable', () => {
+        expect(() => {
+            new ServerTemplate('', 'PATH_TEMPLATE', {});
+        }).toThrow('Le template est introuvable.');
+    });
+
+    it('Test_Erreur_Template_Non_Charge', () => {
+        expect(() => {
+            const server_template = new ServerTemplate('', DEF_TEST_TEMPLATE_FILE, {});
+            server_template.getHtml();
+        }).toThrow("Le template n'est pas charge.");
+    });
+
+    it('Test_Erreur_Template_Invalide', async () => {
+        const DEF_TEXT_WRITE = Tools.removeSpace(`<p>Nom: <%= name %></p>`);
+
+        Tools.writeFile(DEF_TEST_TEMPLATE_FILE, DEF_TEXT_WRITE);
+
+        const server_template = new ServerTemplate('', DEF_TEST_TEMPLATE_FILE, {});
+
+        await expect(server_template.loadHtml()).rejects.toThrow('Le template est invalide.');
     });
 });

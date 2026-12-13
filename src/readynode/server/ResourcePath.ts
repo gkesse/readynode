@@ -1,4 +1,5 @@
 import { Exception } from '@readynode/exception/Exception';
+import ServerTemplate from './ServerTemplate';
 
 export default class ResourcePath {
     private readonly m_method: string = 'GET';
@@ -61,6 +62,18 @@ export default class ResourcePath {
         return this.m_url;
     }
 
+    public getUrlPath() {
+        return [this.m_code, this.m_path].join('/');
+    }
+
+    public getUrlHome() {
+        return '/home';
+    }
+
+    public getTemplateDir() {
+        return [ServerTemplate.getTemplateRoot(), this.m_code].join('/');
+    }
+
     public getUrlNormalize() {
         if (this.m_url === '') return '';
         return this.m_url.startsWith('/') ? this.m_url : `/${this.m_url}`;
@@ -69,13 +82,5 @@ export default class ResourcePath {
     public getPathNormalize() {
         if (this.m_path === '') return '';
         return this.m_path.startsWith('/') ? this.m_path : `/${this.m_path}`;
-    }
-
-    public getUrlPath() {
-        return [this.m_code, this.m_path].join('/');
-    }
-
-    public getUrlHome() {
-        return [this.m_code, 'home'].join('/');
     }
 }
