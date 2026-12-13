@@ -1,4 +1,4 @@
-/* Commons */
+/* Global */
 
 * {
     color: white;
@@ -173,21 +173,34 @@ thead tr:first-child {
     background-color: #2f3959;
 }
 
-/* Bars */
+.Bold {
+    font-weight: bold;
+}
 
-.Bars1 {
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-    font-size: 25px;
-    font-family: Akronim;
-    color: white;
-    padding: 0 10px 0 10px;
-    display: none;
-    vertical-align: middle;
-    position: absolute;
-    top: 0px;
-    right: 0px;
-    cursor: pointer;
+.Center {
+    text-align: center;
+}
+
+/* Common */
+
+.Italic {
+    font-style: italic;
+}
+
+.Left {
+    text-align: left;
+}
+
+.LineThrough {
+    text-decoration: line-through;
+}
+
+.Right {
+    text-align: right;
+}
+
+.Underline {
+    text-decoration: underline;
 }
 
 /* Background */
@@ -248,6 +261,23 @@ thead tr:first-child {
     -webkit-border-image: url('/public/readydev/data/img/border.png') 30 round;
     -moz-border-image: url('/public/readydev/data/img/border.png') 30 round;
     -o-border-image: url('/public/readydev/data/img/border.png') 30 round;
+}
+
+/* Bars */
+
+.Bars1 {
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    font-size: 25px;
+    font-family: Akronim;
+    color: white;
+    padding: 0 10px 0 10px;
+    display: none;
+    vertical-align: middle;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    cursor: pointer;
 }
 
 /* Block */
@@ -500,6 +530,168 @@ thead tr:first-child {
     font-size: 16px;
 }
 
+/* Body */
+
+.Body {
+    padding: 5px;
+}
+
+.Body2 {
+    position: relative;
+    min-height: 50px;
+    background-color: #803300;
+    font-size: 20px;
+    color: white;
+    padding: 10px;
+    font-family: Archivo Narrow;
+    text-align: left;
+}
+
+.Body2.Orange {
+    background-color: #803300;
+}
+
+.Body2.Green {
+    background-color: #006666;
+}
+
+.Body2.Purple {
+    background-color: #2d2d86;
+}
+
+.Body2.Blue {
+    background-color: #051039;
+}
+
+.Body2.Light {
+    background-color: #373f60;
+}
+
+.Body2.Pdd {
+    padding: 0px;
+}
+
+.Body3 {
+    padding: 10px;
+    text-align: left;
+    word-break: break-word;
+}
+
+.Body4 {
+    padding: 10px;
+}
+
+.Body5 {
+    text-align: left;
+}
+
+.Body6 {
+    padding: 10px 0px;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Body7 {
+    border-bottom: 5px solid #051039;
+}
+
+.Body8 {
+    background-color: #051039;
+    border-bottom: 5px solid #051039;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Body9 {
+    border-bottom: 5px solid #051039;
+    position: relative;
+}
+
+.Body10 {
+    border-bottom: 5px solid #051039;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Body11 {
+    min-height: 400px;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+    padding: 10px 0px;
+}
+
+.Body12 {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    max-height: 400px;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Body13 {
+    font-size: 0px;
+}
+
+.Body14 {
+    background-color: #051039;
+    padding: 10px;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Body15 {
+    background-color: #051039;
+    padding: 10px;
+}
+
+.Body16 {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.Body17 {
+    max-height: 400px;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Body18 {
+    font-size: 0px;
+    padding: 5px;
+}
+
+/* Caption */
+
+.Caption {
+    background-color: #051039;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 40px;
+    margin-top: -20px;
+    opacity: 0.8;
+}
+
+/* Error */
+
+.Error {
+    color: #f67b20;
+}
+
+.Error2 {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    color: #f67b20;
+    padding: 10px;
+    text-align: left;
+}
+
 /* Footer */
 
 .Footer1 {
@@ -540,6 +732,113 @@ thead tr:first-child {
     -webkit-border-image: url('/public/readydev/data/img/border.png') 30 round;
     -moz-border-image: url('/public/readydev/data/img/border.png') 30 round;
     -o-border-image: url('/public/readydev/data/img/border.png') 30 round;
+}
+
+/* Img */
+
+.Img {
+    background-image: url('/public/readydev/data/img/parallax/wave.png');
+    min-height: 500px;
+    position: relative;
+    opacity: 0.65;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+}
+
+.Img.Wave {
+    background-image: url('/public/readydev/data/img/parallax/wave.png');
+}
+
+.Img.Binary {
+    background-image: url('/public/readydev/data/img/parallax/binary.png');
+}
+
+.Img.Signal {
+    background-image: url('/public/readydev/data/img/parallax/signal.png');
+}
+
+.Img.Chip {
+    background-image: url('/public/readydev/data/img/parallax/chip.png');
+}
+
+.Img.Developer {
+    background-image: url('/public/readydev/data/img/parallax/developer.png');
+}
+
+.Img.Grid {
+    background-image: url('/public/readydev/data/img/parallax/grid.png');
+}
+
+.Img.Dashboard {
+    background-image: url('/public/readydev/data/img/parallax/dashboard.png');
+}
+
+.Img.Contact {
+    background-image: url('/public/readydev/data/img/parallax/contact.png');
+}
+
+.Img2 {
+    float: left;
+    border-radius: 20px;
+}
+
+.Img3 {
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Img4 {
+    background-color: #5f6681;
+    background-color: rgba(255, 255, 255, 0.2);
+    background-color: #051039;
+    background-color: transparent;
+    background-color: cyan;
+    display: inline-block;
+    vertical-align: middle;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    padding: 3px;
+}
+
+/* MainBody */
+
+.MainBody {
+}
+
+.MainBody2 {
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: auto;
+    padding: 10px;
+    text-align: left;
+    max-width: 1000px;
+}
+/* MainBlock */
+
+.MainBlock {
+    padding: 10px;
+}
+
+.MainBlock2 {
+    padding: 0px 10px;
+}
+
+/* MainPage */
+
+.MainPage {
+    background-color: #051039;
+    border: 10px solid transparent;
+    border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -webkit-border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -moz-border-image: url('/public/readydev/data/img/border.png') 30 round;
+    -o-border-image: url('/public/readydev/data/img/border.png') 30 round;
+    padding-bottom: 0px;
 }
 
 /* Menu */
@@ -707,6 +1006,297 @@ thead tr:first-child {
 
 .Menu16:hover .Menu8 {
     border-bottom: 5px solid #89a830;
+}
+
+/* Parallax */
+
+.Parallax {
+    position: relative;
+    text-align: center;
+}
+
+.Parallax.Scroll .Img {
+    background-attachment: scroll;
+}
+
+/* Row */
+
+.Row {
+    position: relative;
+    padding: 5px;
+}
+
+.Row2:not(:last-child) {
+    margin-bottom: 20px;
+}
+
+.Row3 {
+    padding: 10px 0px;
+}
+
+.Row4 {
+    padding: 10px;
+}
+
+.Row5 {
+    font-size: 0px;
+    padding: 5px;
+}
+
+.Row6 {
+    background-color: rgba(255, 255, 255, 0.2);
+    height: 50px;
+    text-align: center;
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.Row7 {
+    height: 100px;
+    text-align: center;
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.Row8 {
+    padding-bottom: 10px;
+}
+
+.Row9 {
+    padding: 5px 0px;
+}
+
+.Row10 {
+    text-align: left;
+    font-size: 0px;
+}
+
+.Row11 {
+    margin-bottom: 10px;
+}
+
+.Row12 {
+    margin: 5px 0px;
+    position: relative;
+}
+
+.Row13 {
+    text-align: right;
+    font-size: 0px;
+    padding-top: 10px;
+}
+
+.Row14 {
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: auto;
+    max-width: 500px;
+    padding: 5px 10px;
+    font-family: Archivo Narrow;
+    color: white;
+    display: none;
+}
+
+.Row15 {
+    background-color: #051039;
+    border-bottom: 5px solid #051039;
+    padding: 10px 0px;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+    text-align: left;
+}
+
+.Row16 {
+    border-bottom: 5px solid #051039;
+    text-align: center;
+    font-size: 0px;
+}
+
+.Row17 {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 5px 0px;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+.Row18 {
+    padding: 5px 0px;
+    margin-left: 30px;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Row19 {
+    background-color: #051039;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 10px;
+}
+
+.Row20 {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 10px;
+}
+
+.Row20.Active {
+    background-color: #051039;
+}
+
+.Row21 {
+    padding: 10px 0px;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Row22 {
+    font-size: 0px;
+}
+
+.Row23 {
+    background-color: rgba(255, 255, 255, 0.2);
+    text-align: left;
+    padding: 0px 10px;
+}
+
+.Row24 {
+    max-height: 400px;
+    text-align: left;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Row25 {
+    padding: 10px;
+    text-align: left;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Row26 {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0px 5px;
+}
+
+.Row27 {
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+}
+
+.Row28 {
+    padding: 20px 0px;
+}
+
+.Row29 {
+    background-color: rgba(255, 255, 255, 0.2);
+    position: relative;
+}
+
+.Row29:not(:last-child) {
+    margin-bottom: 5px;
+}
+
+.Row30 {
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 5px 0px;
+    position: relative;
+}
+
+.Row31 {
+    background-color: #051039;
+    overflow: auto;
+    scrollbar-color: #5f6681 #051039;
+    scrollbar-width: auto;
+    padding: 5px 10px;
+}
+
+.Row32 {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-bottom: 5px solid #051039;
+    text-align: center;
+    font-size: 0px;
+}
+
+/* Text */
+
+.Text {
+    background-color: #111;
+    color: #fff;
+    padding: 18px 10px;
+    font-size: 25px;
+    display: inline-block;
+    font-family: Anton;
+    letter-spacing: 5px;
+    margin-top: -20px;
+}
+
+.Text2 {
+    font-family: Allan;
+    font-size: 14px;
+}
+
+.Text3 {
+    margin-left: 50px;
+}
+
+.Text4 {
+    color: #928b68;
+}
+
+.Text5 {
+    color: #051039;
+    font-weight: bold;
+}
+
+.Text6 {
+    position: absolute;
+    top: 35px;
+    left: -33px;
+    color: #051039;
+    font-weight: bold;
+}
+
+.Text7 {
+    font-size: 20px;
+    font-family: Aclonica;
+    padding: 10px;
+}
+
+.Text8 {
+    padding: 5px;
+    font-family: Arial;
+    font-size: 14px;
+    color: #555555;
+    text-align: center;
+}
+
+.Text9 {
+    display: inline-block;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.Text9:hover {
+    text-decoration: underline;
+}
+
+.Text10 {
+    display: inline-block;
+    vertical-align: middle;
+    cursor: pointer;
+    padding: 5px 0px;
+    color: cyan;
+}
+
+.Text10:hover {
+    text-decoration: underline;
 }
 
 /* View */
